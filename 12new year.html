@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year ARMY 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+:root{
+  --army:#7b2cff;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:radial-gradient(circle at top,#2a0052,#05000a 70%);
+  font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(185,131,255,.18),transparent 40%),
+    radial-gradient(circle at 70% 80%,rgba(123,44,255,.18),transparent 45%);
+  z-index:-3;
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 10% 20%,#fff,transparent),
+    radial-gradient(1px 1px at 30% 80%,#fff,transparent),
+    radial-gradient(1px 1px at 70% 40%,#fff,transparent),
+    radial-gradient(1px 1px at 90% 60%,#fff,transparent);
+  animation:twinkle 6s infinite alternate;
+}
+
+@keyframes twinkle{from{opacity:.4}to{opacity:.9}}
+
+/* CENTER */
+.container{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:1500px;
+}
+
+/* LIGHTSTICK GLOW */
+.glow{
+  position:absolute;
+  width:420px;
+  height:420px;
+  background:radial-gradient(circle,rgba(185,131,255,.45),transparent 65%);
+  filter:blur(20px);
+  animation:pulse 2.5s infinite ease-in-out;
+  z-index:-1;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:.6}
+  50%{transform:scale(1.12);opacity:1}
+}
+
+/* ENVELOPE */
+.envelope{
+  width:340px;
+  height:230px;
+  position:relative;
+  cursor:pointer;
+  animation:float 4s infinite ease-in-out;
+}
+
+.body{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#1a002b,#3b0070);
+  border-radius:0 0 18px 18px;
+  box-shadow:0 30px 60px rgba(123,44,255,.45);
+}
+
+.body::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;
+  border-left:170px solid transparent;
+  border-right:170px solid transparent;
+  border-bottom:125px solid #2b0057;
+}
+
+.lid{
+  position:absolute;
+  top:0;left:0;
+  width:0;height:0;
+  border-left:170px solid transparent;
+  border-right:170px solid transparent;
+  border-top:140px solid #3f007a;
+  transform-origin:top;
+  transition:.9s;
+  z-index:5;
+}
+
+.seal{
+  position:absolute;
+  top:120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:radial-gradient(circle,#e6ccff,#7b2cff);
+  box-shadow:0 0 22px rgba(185,131,255,1);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  z-index:6;
+}
+
+/* LETTER */
+.letter{
+  position:absolute;
+  top:10px;
+  left:10px;
+  width:320px;
+  height:200px;
+  background:#fff;
+  border-radius:12px;
+  padding:25px 20px;
+  box-sizing:border-box;
+  text-align:center;
+  opacity:0;
+  transition:.9s;
+}
+
+.letter h2{
+  font-family:'Playfair Display',serif;
+  color:#4b0082;
+  margin-top:0;
+}
+
+.letter p{
+  font-size:13.5px;
+  line-height:1.7;
+}
+
+/* OPEN */
+.open .lid{transform:rotateX(180deg)}
+.open .letter{
+  opacity:1;
+  transform:translateY(-170px);
+  height:460px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+.open .seal{opacity:0}
+
+/* FLOAT */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+.tap{
+  position:absolute;
+  bottom:30px;
+  color:rgba(255,255,255,.75);
+  font-size:11px;
+  letter-spacing:3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"><div class="stars"></div></div>
+
+<div class="container" id="main">
+  <div class="glow"></div>
+
+  <div class="envelope" onclick="openMe()">
+    <div class="lid"></div>
+    <div class="seal">💜</div>
+    <div class="body"></div>
+
+    <div class="letter">
+      <h2>Happy New Year!</h2>
+      <p>
+        <strong>Happy New Year, my dear bestie 🤍</strong><br><br>
+        You are one of the most precious people in my life, and I feel truly lucky to call you my best friend. Your kindness, your gentle heart, and the way you always understand me mean more than words can say.<br><br>
+        In this new year, I pray that life gives you calm days, good health, and happiness that stays with you. May your dreams slowly come true, and may you always feel loved, valued, and protected.<br><br>
+        <strong>Happy New Year 🤍✨</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="tap">TAP THE ENVELOPE</div>
+</div>
+
+<script>
+function openMe(){
+  const main=document.getElementById('main');
+  if(main.classList.contains('open'))return;
+  main.classList.add('open');
+
+  const end=Date.now()+10000;
+  const t=setInterval(()=>{
+    if(Date.now()>end){clearInterval(t);return;}
+    confetti({
+      particleCount:100,
+      spread:360,
+      startVelocity:40,
+      origin:{x:Math.random(),y:Math.random()*0.4},
+      colors:['#b983ff','#ffffff','#ffd700']
+    });
+  },700);
+}
+</script>
+
+</body>
+</html>
